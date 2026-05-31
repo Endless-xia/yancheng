@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="中国、江苏省、盐城市三级行政区地图下钻展示网站"
+    />
+    <title>中国-江苏-盐城地图</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar" aria-label="地图导航">
+        <div class="title-group">
+          <p class="eyebrow">行政区地图</p>
+          <h1 id="page-title">中国地图</h1>
+        </div>
+        <nav class="breadcrumb" id="breadcrumb" aria-label="当前位置"></nav>
+        <button class="back-button" id="back-button" type="button" disabled>
+          返回上级
+        </button>
+      </header>
+      <section class="map-stage" aria-label="地图展示区域">
+        <div class="map-hint" id="map-hint">点击江苏进入省级地图</div>
+        <div id="map" class="map-canvas" role="img" aria-label="中国地图"></div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
