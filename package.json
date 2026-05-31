@@ -9,7 +9,7 @@
     "preview": "vite preview --host 0.0.0.0"
   },
   "dependencies": {
-    "echarts": "^5.5.1"
+    "leaflet": "^1.9.4"
   },
   "devDependencies": {
     "vite": "^8.0.14"

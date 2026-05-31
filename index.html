@@ -5,25 +5,50 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="中国、江苏省、盐城市三级行政区地图下钻展示网站"
+      content="中国、江苏省、盐城市三级行政区互动地图，支持搜索、缩放、拖动和数据图层展示。"
     />
-    <title>中国-江苏-盐城地图</title>
+    <title>互动行政区地图</title>
   </head>
   <body>
     <main class="app-shell">
       <header class="topbar" aria-label="地图导航">
         <div class="title-group">
-          <p class="eyebrow">行政区地图</p>
+          <p class="eyebrow">行政区互动地图</p>
           <h1 id="page-title">中国地图</h1>
         </div>
-        <nav class="breadcrumb" id="breadcrumb" aria-label="当前位置"></nav>
-        <button class="back-button" id="back-button" type="button" disabled>
-          返回上级
-        </button>
+
+        <form class="search-form" id="search-form" role="search">
+          <label class="sr-only" for="search-input">搜索行政区</label>
+          <input
+            id="search-input"
+            name="search"
+            type="search"
+            list="search-options"
+            placeholder="搜索省、市、区县"
+            autocomplete="off"
+          />
+          <datalist id="search-options"></datalist>
+          <button type="submit">定位</button>
+        </form>
+
+        <div class="toolbar">
+          <label class="layer-select">
+            <span>数据图层</span>
+            <select id="layer-select" aria-label="选择数据图层"></select>
+          </label>
+          <button class="back-button" id="back-button" type="button" disabled>
+            返回上级
+          </button>
+        </div>
       </header>
+
       <section class="map-stage" aria-label="地图展示区域">
-        <div class="map-hint" id="map-hint">点击江苏进入省级地图</div>
-        <div id="map" class="map-canvas" role="img" aria-label="中国地图"></div>
+        <div class="map-panel">
+          <nav class="breadcrumb" id="breadcrumb" aria-label="当前位置"></nav>
+          <div class="map-hint" id="map-hint">点击行政区查看信息，江苏省可继续下钻</div>
+        </div>
+        <div id="map" class="map-canvas" aria-label="中国地图"></div>
+        <aside class="legend" id="legend" aria-label="数据图例"></aside>
       </section>
     </main>
     <script type="module" src="/src/main.js"></script>

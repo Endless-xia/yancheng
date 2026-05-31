@@ -1,0 +1,26 @@
+[
+  {
+    "key": "density",
+    "name": "人口密度",
+    "unit": "人/平方公里",
+    "description": "由人口和面积自动计算"
+  },
+  {
+    "key": "population",
+    "name": "常住人口",
+    "unit": "人",
+    "description": "区域常住人口"
+  },
+  {
+    "key": "area",
+    "name": "行政面积",
+    "unit": "平方公里",
+    "description": "区域行政面积"
+  },
+  {
+    "key": "gdp",
+    "name": "地区生产总值",
+    "unit": "亿元",
+    "description": "预留经济指标图层"
+  }
+]
