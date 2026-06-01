@@ -306,6 +306,41 @@ h1 {
   box-shadow: 0 12px 28px rgba(22, 42, 35, 0.18);
 }
 
+.region-label {
+  pointer-events: none;
+}
+
+.region-label span {
+  display: inline-block;
+  min-width: max-content;
+  padding: 2px 5px;
+  border-radius: 5px;
+  color: #15352b;
+  background: rgba(255, 252, 240, 0.64);
+  box-shadow: 0 2px 8px rgba(18, 37, 31, 0.08);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.82),
+    1px 0 0 rgba(255, 255, 255, 0.72),
+    -1px 0 0 rgba(255, 255, 255, 0.72);
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+
+.region-label-china span {
+  font-size: 12px;
+}
+
+.region-label-jiangsu span {
+  font-size: 13px;
+}
+
+.region-label-yancheng span {
+  font-size: 14px;
+}
+
 .map-popup .leaflet-popup-content-wrapper {
   border-radius: 8px;
   color: var(--ink);

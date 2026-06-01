@@ -69,6 +69,7 @@ L.control.zoom({ position: 'bottomright' }).addTo(map);
 
 let activeLevel = levelByKey.get('china');
 let activeGeoLayer = null;
+let activeLabelLayer = null;
 let activeMetric = 'density';
 let regionData = {};
 let layerConfig = [];
@@ -294,6 +295,34 @@ function attachFeatureEvents(feature, layer) {
   });
 }
 
+function getFeatureLabelPoint(feature) {
+  const props = feature.properties ?? {};
+  const point = props.centroid ?? props.center;
+  if (!Array.isArray(point) || point.length < 2) return null;
+  return [point[1], point[0]];
+}
+
+function buildLabelLayer(geoJson, level) {
+  const labels = geoJson.features
+    .map((feature) => {
+      const labelPoint = getFeatureLabelPoint(feature);
+      if (!labelPoint) return null;
+
+      return L.marker(labelPoint, {
+        interactive: false,
+        keyboard: false,
+        icon: L.divIcon({
+          className: `region-label region-label-${level.key}`,
+          html: `<span>${feature.properties.name}</span>`,
+          iconSize: [0, 0],
+        }),
+      });
+    })
+    .filter(Boolean);
+
+  return L.layerGroup(labels);
+}
+
 function setBreadcrumb(level) {
   breadcrumbEl.innerHTML = '';
 
@@ -364,11 +393,15 @@ async function renderLevel(key, focusAdcode = null) {
   if (activeGeoLayer) {
     activeGeoLayer.removeFrom(map);
   }
+  if (activeLabelLayer) {
+    activeLabelLayer.removeFrom(map);
+  }
 
   activeGeoLayer = L.geoJSON(geoJson, {
     style: styleFeature,
     onEachFeature: attachFeatureEvents,
   }).addTo(map);
+  activeLabelLayer = buildLabelLayer(geoJson, level).addTo(map);
 
   map.fitBounds(activeGeoLayer.getBounds(), {
     padding: [28, 28],
